@@ -1,0 +1,6 @@
+{ "rules": {
+  "settings": { ".read": true, ".write": "auth != null" },
+  "submissions": { ".read": "auth != null",
+    "$id": { ".write": "auth != null || (!data.exists() && root.child('settings/closed').val() != true)",
+             ".validate": "newData.hasChildren(['name','phone','email','wishlist','food'])" } },
+  "matches": { ".read": "auth != null", ".write": "auth != null" } } }
